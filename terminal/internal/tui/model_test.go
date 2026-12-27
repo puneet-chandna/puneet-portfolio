@@ -103,9 +103,9 @@ func TestOverflowIsVisibleAndEverySectionCanBeRead(t *testing.T) {
 			if !strings.Contains(m.View(), "More above") || strings.Contains(m.View(), "More below") {
 				t.Fatal("bottom of content has an incorrect overflow hint")
 			}
-			last := "elegant."
+			last := "Architect"
 			if tab == 1 {
-				last = "validation"
+				last = "Joi"
 			}
 			if !strings.Contains(read.String(), last) {
 				t.Fatalf("could not read the end of tab %d at %dx%d", tab, size[0], size[1])

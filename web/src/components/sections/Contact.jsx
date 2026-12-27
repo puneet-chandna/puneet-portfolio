@@ -115,7 +115,7 @@ export default function Contact() {
               {status === 'success' && (
                 <p className="form-status success-status">
                   <FaCheck aria-hidden="true" />
-                  Message sent successfully!
+                  Message sent. Thanks!
                 </p>
               )}
               {status === 'error' && (
@@ -129,10 +129,10 @@ export default function Contact() {
           {/* SSH Banner */}
           <div className="ssh-banner">
             <h3 style={{ color: 'var(--primary)', marginBottom: '0.5rem' }}>
-              Try my Terminal Portfolio
+              There’s a terminal version too
             </h3>
             <p style={{ color: 'var(--text-dim)' }}>
-              Explore this portfolio from your terminal:
+              Same portfolio, no browser. Run this:
             </p>
             <div className="ssh-command">
               <span>$ ssh puneet.space</span>

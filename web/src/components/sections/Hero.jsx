@@ -23,7 +23,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          A software engineer with a passion for technology, innovation, and solving complex problems
+          I build AI products, backends, and the occasional thing that runs in a terminal.
         </motion.p>
 
         <motion.div

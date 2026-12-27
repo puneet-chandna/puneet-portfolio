@@ -9,11 +9,11 @@ import {
 } from 'react-icons/fa'
 
 const quickFacts = [
-  { icon: FaGraduationCap, text: 'B.Tech CSE Graduate, VIT Chennai (2026)' },
-  { icon: FaFlask, text: 'Research: VM Placement Optimization' },
-  { icon: FaChartLine, text: '50% community growth at DAO' },
-  { icon: FaChalkboardTeacher, text: 'Mentored 25+ blockchain devs' },
-  { icon: FaTrophy, text: '5 major hackathons organized' },
+  { icon: FaGraduationCap, text: 'B.Tech CSE, VIT Chennai (2026)' },
+  { icon: FaFlask, text: 'Researched VM placement at CeAT' },
+  { icon: FaChartLine, text: 'Grew the DAO Community by 50%' },
+  { icon: FaChalkboardTeacher, text: 'Mentored 25+ blockchain developers' },
+  { icon: FaTrophy, text: 'Organized five hackathons' },
 ]
 
 export default function About() {
@@ -30,26 +30,22 @@ export default function About() {
         <div className="about-content">
           <div className="about-text">
             <p>
-              I am <span className="highlight">Puneet Chandna</span>, a software engineer and problem solver based in India, and a 2026 B.Tech CSE graduate of <span className="highlight">VIT Chennai</span>.
+              I’m Puneet, a software engineer in India. I finished my B.Tech in Computer Science at VIT Chennai in 2026, and since March that year I’ve been a <span className="highlight">Product Developer at Hyr.works</span>, an AI recruiting platform.
             </p>
             <p>
-              Since March 2026, I’ve been a <span className="highlight">Product Developer at Hyr.works (Zofa AI Solutions Pvt. Ltd.)</span>, working on the recruiter platform, applied AI and AI agents. This includes customizable, multi-stage AI interviews and an agent that finds candidates and adds them to the recruitment pipeline.
+              I built three of its products. <span className="highlight">Hyr Agent</span> finds, contacts and screens candidates. <span className="highlight">Hyr Live</span> is a Chrome extension that helps interviewers during a call by suggesting what to ask next. <span className="highlight">Hyr Assessments</span>, made for McDonald’s India, scores recorded interviews and shows the part of the transcript behind each score.
             </p>
             <p>
-              I independently built and deployed <span className="highlight">Hyr’s interview assessment product</span> to help reviewers evaluate candidate answers and interviewer performance from recorded interviews, using AI scores supported by transcript excerpts. I owned the product from its backend and database to the dashboard, interview integrations and production deployment. I also independently researched, designed and built the <span className="highlight">hyr.works</span> website.
+              Before Hyr I did a few internships: moving Node.js services to Go at Apoliums, researching VM placement at VIT’s CeAT lab, and backend work at Daira Edtech and IIT Bombay.
             </p>
             <p>
-              My professional experience includes a <span className="highlight">Backend Engineering Internship at Apoliums Infotech India Pvt. Ltd.</span>, where I worked on scalable backend services using <span className="highlight">Golang (Gin), MySQL, and Google Cloud Platform</span>. I’ve also worked as a Research Intern at <span className="highlight">CeAT VIT</span> and a Full Stack Developer Intern at <span className="highlight">Daira EdTech</span>, with experience across API design, database optimization, simulations, and production-focused systems.
+              In college I was Blockchain Lead at HackClub VIT and ran outreach and web for the DAO Community, organizing hackathons and guiding student teams.
             </p>
             <p>
-              Beyond engineering, I have been actively involved in student tech communities. As the <span className="highlight">Blockchain Lead at HackClub VIT</span> and a core member of the <span className="highlight">DAO Community</span> (Outreach & Web Lead), I’ve organized hackathons, guided student teams, and helped foster a culture of hands-on learning.
+              Away from the keyboard I like science-fiction films, minimalist design and long conversations. I also like cooking and staying fit, and those two don’t always get along.
             </p>
             <p>
-              Outside of technology, I enjoy science-fiction films, minimalist design, and long conversations around productivity and personal growth.I also enjoy the challenge of maintaining a balance between my culinary explorations and fitness goals.
-            </p>
-            <p>I’m always open to exploring new ideas or collaborating on meaningful projects.</p>
-            <p>
-              Feel free to reach out at <a href="mailto:puneetchandna@zohomail.in" style={{ color: 'var(--primary)', textDecoration: 'none' }}>puneetchandna@zohomail.in</a>
+              If you’re working on something interesting, or just want to say hi, email me at <a href="mailto:puneetchandna@zohomail.in" style={{ color: 'var(--primary)', textDecoration: 'none' }}>puneetchandna@zohomail.in</a>.
             </p>
           </div>
           

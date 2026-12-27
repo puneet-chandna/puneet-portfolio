@@ -25,9 +25,14 @@ export default function Experience() {
               <div className="timeline-date">{exp.date}</div>
               <h3 className="timeline-title">{exp.title}</h3>
               <div className="timeline-company">{exp.company}</div>
-              {exp.description.split('\n\n').map(paragraph => (
+              {exp.description.map(paragraph => (
                 <p key={paragraph} className="timeline-desc">{paragraph}</p>
               ))}
+              <div className="project-tags">
+                {exp.stack.map(tech => (
+                  <span key={tech} className="tag">{tech}</span>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>

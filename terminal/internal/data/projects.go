@@ -12,8 +12,8 @@ type Project struct {
 func GetProjects() []Project {
 	return []Project{
 		{
-			Name:        "Real-Time Dealer Gamma Exposure (GEX) Analysis",
-			Description: "Real-time quantitative analysis platform for SPX 0DTE options. Computes dealer gamma exposure, zero-gamma levels and Charm/Vanna hedging-flow estimates, with Kalman signal smoothing and Hawkes-style flow modeling. Combines live market feeds, historical replay and strategy backtesting to study intraday market structure.",
+			Name:        "0DTE Dealer Gamma Exposure Monitor",
+			Description: "A live dashboard for S&P 500 options that expire the same day. It estimates how much dealers will have to buy or sell as the index moves, and the price where that pressure flips direction. You can also replay past sessions and backtest against them.",
 			Stack:       []string{"FastAPI", "Next.js", "PostgreSQL", "WebSocket"},
 			Year:        2026,
 			Status:      "Live",
@@ -21,23 +21,31 @@ func GetProjects() []Project {
 		},
 		{
 			Name:        "Lattora",
-			Description: "A terminal workbench for studying how virtual machines are placed across cloud servers. Compare four placement algorithms, follow experiments as they run, and revisit the inputs, results and independent validation behind each comparison, with offline packages for Linux and Apple Silicon macOS.",
+			Description: "A terminal app for running VM placement experiments: which virtual machine should go on which server? Compare four algorithms, watch a run as it happens, and come back to the inputs and results later. Works offline on Linux and Apple Silicon Macs.",
 			Stack:       []string{"Python", "Textual", "Java 21", "CloudSim Plus"},
 			Year:        2026,
 			Status:      "Live",
 			URL:         "https://github.com/puneet-chandna/Lattora",
 		},
 		{
+			Name:        "ARGUS",
+			Description: "Reads a motor insurance policy PDF, works out the broker's commission from the insurer's rate card, and shows the exact cell it came from. If the evidence isn't there, it says so instead of guessing. Built for Vaatun's Insurance Rater Agent Challenge.",
+			Stack:       []string{"Next.js", "TypeScript", "Supabase", "OCR"},
+			Year:        2026,
+			Status:      "Live",
+			URL:         "https://github.com/puneet-chandna/ARGUS",
+		},
+		{
 			Name:        "Requests Native",
-			Description: "A Rust rewrite of Python’s Requests library that keeps its familiar API. Built around preserving the behaviors existing applications depend on—sessions, streaming, errors and custom adapters—with one shared HTTP engine for Python and Rust.",
+			Description: "An unofficial Rust rewrite of Python's Requests library that keeps the same API, right down to sessions, streaming, errors and custom adapters. You can also skip Python and use the HTTP engine directly from Rust.",
 			Stack:       []string{"Rust", "Python", "PyO3", "Tokio"},
 			Year:        2026,
-			Status:      "Beta",
+			Status:      "Live",
 			URL:         "https://github.com/puneet-chandna/requests-native",
 		},
 		{
 			Name:        "ASCII Video Insanity",
-			Description: "Play videos directly in your terminal as moving, full-color character art. Converts each frame into text, with different character sets and quality controls to balance visual detail with playback performance.",
+			Description: "What if I could watch Shrek in my terminal? This plays any video as full-color text. You can switch character sets and trade detail for smoother playback.",
 			Stack:       []string{"Python", "OpenCV", "NumPy", "ANSI"},
 			Year:        2025,
 			Status:      "Live",
@@ -45,7 +53,7 @@ func GetProjects() []Project {
 		},
 		{
 			Name:        "Emotion-Aware Movie Recommender",
-			Description: "Explores how movies can be grouped by emotional tone. Uses plot descriptions to identify basic and mixed moods, then visualizes those groupings in a research notebook.",
+			Description: "A research notebook that reads plot descriptions and labels movies by mood, including mixed ones, then charts how they group together.",
 			Stack:       []string{"Python", "Sentence-BERT", "spaCy", "Jupyter"},
 			Year:        2025,
 			Status:      "Live",
@@ -53,15 +61,15 @@ func GetProjects() []Project {
 		},
 		{
 			Name:        "Crop Stress Detection Model",
-			Description: "Studies crop health through patterns in 30 days of sensor readings. Combines an attention-based LSTM model that follows changes over time with a second XGBoost classifier to distinguish healthy plants from stressed ones.",
+			Description: "Spots salt stress in paddy and okra from lab measurements of the plants. It combines an attention LSTM with XGBoost and reads eight days of data at a time. It got 97% accuracy on 12 plants it had never seen.",
 			Stack:       []string{"Python", "LSTM", "XGBoost", "Scikit-learn", "Attention"},
 			Year:        2025,
 			Status:      "Live",
-			URL:         "",
+			URL:         "https://github.com/puneet-chandna/Crop-Stress-Detection-Model",
 		},
 		{
 			Name:        "Water Brakes",
-			Description: "Turns terrain survey data into interactive maps for exploring where water could collect or drain. Groups areas by slope and elevation to suggest swale and trench locations, with downloadable data and reports for planning.",
+			Description: "Give it survey data for a piece of land and it maps where water could collect or drain. It groups the land by slope and elevation, suggests where to dig swales and trenches, and lets you download the data and a report.",
 			Stack:       []string{"Streamlit", "Python", "Plotly"},
 			Year:        2024,
 			Status:      "Live",
@@ -69,7 +77,7 @@ func GetProjects() []Project {
 		},
 		{
 			Name:        "Terminal Portfolio",
-			Description: "Explore my work, projects and experience through an interactive SSH portfolio. Built with Go and Charm libraries, with keyboard navigation and a Tron-inspired terminal interface.",
+			Description: "My portfolio over SSH. Written in Go, with keyboard navigation and a look borrowed from Tron.",
 			Stack:       []string{"Go", "Bubble Tea", "Lipgloss", "Wish"},
 			Year:        2025,
 			Status:      "Live",

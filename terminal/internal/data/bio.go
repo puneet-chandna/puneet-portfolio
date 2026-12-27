@@ -7,34 +7,29 @@ func GetBio() string {
 > EDUCATION: B.Tech CSE, VIT Chennai
 > GRADUATION: 2026 (COMPLETED)
 
-Software engineer building web products, backend systems and research tools. Explore applied AI, cloud simulation, quantitative finance and native software.
+I build AI products, backends, and the occasional thing that runs in a terminal.
 
 CURRENT WORK:
-  Product Developer at Hyr.works (Zofa AI Solutions Pvt. Ltd.) since March 2026. Helped build configurable, multi-stage AI interviews and an AI agent that finds candidates and adds them to the recruitment pipeline.
+  I've been at Hyr.works, an AI recruiting platform, since March 2026.
 
-  Independently built and deployed Hyr's interview assessment product to evaluate candidate answers and interviewer performance from recorded interviews, with AI scores supported by transcript excerpts. Owned the backend, database, dashboard, interview integrations and production deployment. Also independently researched, designed and built hyr.works.
+  I built three of its products. Hyr Agent finds, contacts and screens candidates. Hyr Live is a Chrome extension that helps interviewers during a call by suggesting what to ask next. Hyr Assessments, made for McDonald's India, scores recorded interviews and shows the part of the transcript behind each score.
 
 TECH ARSENAL:
-  Python     JavaScript  Go
-  C++        Node.js     React
-  Next.js    MongoDB     PostgreSQL
-  AWS/GCP    Docker      Linux/Git
-  Applied AI            AI Agents
+  Python     Rust        Go
+  TypeScript JavaScript  C++
+  Node.js    React       Next.js
+  FastAPI    MongoDB     PostgreSQL
+  Supabase   AWS/GCP     Docker
+  Linux/Git  Applied AI  AI Agents
   Machine Learning      PyTorch
 
-CORE COMPETENCIES:
-  • Full Stack Development & RESTful APIs
-  • Data Structures & Algorithms
-  • System Design & Optimization
+ALSO WORKED WITH:
   • Cryptography (AES/SHA-512)
-  • Parallel Processing & Cloud Computing
-  • Applied AI & AI Agents
+  • Parallel processing
+  • Cloud simulation
 
 CERTIFICATION:
   Google Cloud Professional Cloud Architect
-
-> "Building software that's both performant
-   and elegant."
 `
 }
 
@@ -43,37 +38,43 @@ func GetExperience() string {
 	return `MISSION LOG:
 
 • Product Developer @ Hyr.works (Zofa AI Solutions Pvt. Ltd.)
-  Mar 2026-Present
-  Helped build applied AI systems for Hyr's recruiting platform, including configurable, multi-stage AI interviews and an AI agent that searches for candidates and adds them to the recruitment pipeline.
+  Mar 2026 - Present
+  I built Hyr Agent, a recruiting assistant you can chat with. It finds candidates, reaches out, screens them over voice and schedules interviews, with a person approving the steps that need it.
 
-  Independently built and deployed Hyr's interview assessment product to help reviewers evaluate candidate answers and interviewer performance from recorded interviews. Applied assessment research to AI scoring, with transcript excerpts supporting each score. Owned the backend, database, dashboard, scheduling and recording integrations, multilingual transcription and translation, and production deployment.
+  Hyr Live is mine as well, a Chrome extension for interviewers. During a call it shows the candidate's background and suggests questions and follow-ups, using the job description, the resume and what's being said.
 
-  Developed and stabilized Hyr's V2 recruiter platform in Next.js, resolving recurring client-reported bugs across frontend and backend workflows. Built the Hyr Live Chrome extension and integrated Hyr Agent APIs.
+  Then there's Hyr Assessments for McDonald's India, which I built on my own, from the database through to production. It records interviews, transcribes and translates them, and scores both the candidate and the interviewer against set criteria. Every score comes with the part of the transcript behind it, so reviewers can check it.
 
-  Hardened tenant isolation across Next.js and Java services with Supabase row-level security, JWT authentication and role-based access controls; resolved authentication and workflow regressions through integration testing.
+  I also helped the team build multi-stage AI interviews that can be customized for each role.
 
-  Rebuilt the FFmpeg recording pipeline with dual recorders, 2-minute chunks, browser buffering and verified uploads to preserve partial interviews during network failures. Added Grafana/Sentry monitoring and Telegram alerts across DigitalOcean production services.
+  A good part of the job is keeping all of this running. I've fixed 100+ bugs I found myself and 20+ that clients reported, locked down access so customers can't see each other's data, and set up monitoring and alerts across five services. I also rebuilt interview recording to save in two-minute chunks, so a dropped connection doesn't cost you the whole interview.
 
-  Independently researched, designed and built hyr.works in Next.js, exploring 16+ prototypes and implementing responsive pages, technical SEO and generative engine optimization (GEO).
+  The hyr.works website is mine too. I went through 16+ prototypes before settling on one.
+
+  Stack: Next.js, Java, Python, PostgreSQL, Supabase, FFmpeg, Grafana, Sentry
 
 • Backend Engineering Intern @ Apoliums Infotech India Pvt. Ltd.
-  Dec 2025-Jan 2026
-  Migrated legacy Node.js services to Go (Gin),
-  optimized MySQL schemas, and deployed REST APIs on GCP.
+  Dec 2025 - Jan 2026
+  I moved older Node.js services to Go, reworked the MySQL schemas behind them to bring API latency down, and deployed the new APIs on Google Cloud.
+
+  Stack: Go, Gin, MySQL, Google Cloud
 
 • Research Intern @ CeAT, VIT Chennai
-  May-Jul 2025
-  Developed a CloudSim Plus framework for VM placement optimization using Hippopotamus Optimization, with scalable modular simulations. Authored a research paper on simulation results.
+  May 2025 - Jul 2025
+  I worked on VM placement: deciding which physical server each virtual machine should run on. I built a simulation framework to test the Hippopotamus Optimization algorithm (yes, that's its real name) across different data center setups, with experiments that can be re-run and checked.
 
-• Full Stack Developer @ Daira Edtech
+  Stack: Java, CloudSim Plus
+
+• Full Stack Developer Intern @ Daira Edtech
   Dec 2024 - Feb 2025
-  Built AMS & progress modules, RBAC,
-  refactored backend for reliability; data models
-  improved data retrieval efficiency by 30%
+  I built an activity management system for faculty and external reviewers, each with their own level of access. I also cleaned up the student progress code and added server-side tests to deal with API errors.
 
-• Web Dev Intern @ IIT Bombay
-  Sept-Oct 2024
-  Cut payload size by 90%, added Joi
-  validation for stronger APIs
+  Stack: Node.js, MongoDB, JWT
+
+• Web Development Intern @ IIT Bombay
+  Sept 2024 - Oct 2024
+  I cut data payloads by 90% for people on slow connections, sped up database queries and added input validation.
+
+  Stack: Node.js, Joi
 `
 }

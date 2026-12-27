@@ -142,7 +142,7 @@ Contact routing: **Terminal → Resend** (optional), **Web → Web3Forms**.
 | `🎨 Tron Theme`    | Cyan glow, electric blue, deep void black                 |
 | `⌨️ Vim Bindings`  | j/k navigation because we're not savages                  |
 
-The terminal keeps its Tron theme and follows the curated content in `web/src/data/portfolio.js`: GEX, Lattora, Requests Native, ASCII Video Insanity, Emotion-Aware Movie Recommender, Crop Stress Detection Model and Water Brakes. It also includes Terminal Portfolio as a project in the TUI. About and Experience include the current Hyr.works role, with team contributions distinguished from the independently delivered interview assessment product.
+The terminal keeps its Tron theme and follows the curated content in `web/src/data/portfolio.js`: GEX, Lattora, ARGUS, Requests Native, ASCII Video Insanity, Emotion-Aware Movie Recommender, Crop Stress Detection Model and Water Brakes. It also includes Terminal Portfolio as a project in the TUI. About and Experience include the current Hyr.works role, with team contributions distinguished from the products Puneet built.
 
 | Keys | Action |
 | ---- | ------ |
