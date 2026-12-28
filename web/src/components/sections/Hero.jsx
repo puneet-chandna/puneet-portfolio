@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import GlyphPortrait from '../ui/GlyphPortrait'
-import CopyCommand from '../ui/CopyCommand'
 import Phosphor from '../ui/Phosphor'
 import { DEFAULT_CHARS } from '../../lib/glyphScene'
 
@@ -16,7 +15,6 @@ export default function Hero() {
           <div className="actions">
             <a href="#projects" className="button primary">View projects</a>
             <a href="/Puneet-Chandna-Resume.pdf" target="_blank" rel="noopener noreferrer" className="button">Resume</a>
-            <CopyCommand />
           </div>
         </div>
         <div className="hero-controls">

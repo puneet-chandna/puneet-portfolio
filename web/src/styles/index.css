@@ -48,7 +48,7 @@ p { text-wrap: pretty; }
 strong { color: var(--ink); font-weight: 500; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
-code, .date, .stack, .phosphor, .command { font-family: var(--mono); font-stretch: 75%; }
+code, .date, .stack, .phosphor { font-family: var(--mono); font-stretch: 75%; }
 input, textarea, button { font: inherit; color: inherit; }
 
 ::selection { background: var(--accent); color: var(--bg); }
@@ -83,15 +83,6 @@ input, textarea, button { font: inherit; color: inherit; }
   .button.primary:hover { background: var(--ink); border-color: var(--ink); }
   .text-link:hover { text-decoration-color: var(--accent); }
 }
-
-.command { display: inline-flex; flex-wrap: wrap; align-items: center; min-height: 48px; font-size: 0.9375rem; color: var(--ink); }
-.command code::before { content: "$ "; color: var(--dim); }
-.command button {
-  min-height: 44px; padding: 0 12px; background: none; border: 0; cursor: pointer;
-  font: 400 1rem var(--sans); color: var(--dim); transition: color 160ms;
-}
-.command button:hover { color: var(--accent); }
-.command-error { flex-basis: 100%; font: 400 1rem var(--sans); color: var(--text); }
 
 /* Top bar */
 .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); }
@@ -137,7 +128,6 @@ h1 {
 }
 .tagline { margin-block: min(28px, 4svh) min(32px, 4.5svh); max-width: 27ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.actions .command { margin-left: 12px; }
 .hero-controls { width: 288px; }
 .hero-controls label[for] { display: block; margin-bottom: 4px; color: var(--ink); }
 .hero-controls input:not([type="radio"]), .form input, .form textarea {
@@ -152,7 +142,7 @@ h1 {
 .phosphor { display: flex; gap: 20px; margin-top: 8px; border: 0; font-size: 0.8125rem; }
 .phosphor label { position: relative; min-height: 44px; display: flex; align-items: center; color: var(--dim); cursor: pointer; transition: color 160ms; }
 .phosphor label:hover { color: var(--ink); }
-.hero .phosphor span, .hero .command code, .hero .command button { background: var(--bg); }
+.hero .phosphor span { background: var(--bg); }
 .phosphor input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .phosphor-amber:has(:checked) { color: #ffb000; }
 .phosphor-green:has(:checked) { color: #4dff88; }
@@ -220,7 +210,6 @@ h1 {
 .contact-portrait { display: flex; flex-direction: column; }
 .contact-portrait .portrait { position: relative; inset: auto; flex: 1; min-height: 440px; }
 .contact-portrait pre { left: 50%; top: 50%; font-size: 4px; }
-.ssh h3 { font-size: 1.0625rem; }
 
 .footer { display: flex; justify-content: space-between; gap: 24px; padding-block: 96px 40px; color: var(--dim); }
 .footer a:hover { color: var(--ink); }
@@ -232,7 +221,6 @@ h1 {
   .hero-controls { width: 200px; }
   .actions { gap: 8px; }
   .actions .button { padding-inline: 16px; }
-  .actions .command { margin-left: 0; }
   .about, .job, .skills > div { column-gap: 40px; }
   .projects { gap: 72px 32px; }
   .project.large { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px; }
@@ -249,7 +237,6 @@ h1 {
   .hero-grid { grid-template-columns: minmax(0, 1fr); height: auto; gap: 32px; padding-block: 8px 0; }
   .hero-controls { width: 100%; }
   .redraw { display: none; }
-  .actions .command { flex-basis: 100%; }
   .about, .job, .contact, .projects, .project.large, .skills > div { grid-template-columns: minmax(0, 1fr); }
   .job { scroll-margin-top: 40px; }
   .job-head { position: static; }

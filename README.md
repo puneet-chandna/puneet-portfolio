@@ -109,7 +109,7 @@ Contact routing: **Terminal → Resend** (optional), **Web → Web3Forms**.
 ```
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║                                                                              ║
-║   $ ssh puneet.space                                                         ║
+║   $ ssh localhost -p 2222                                                    ║
 ║                                                                              ║
 ║   ████████████████████████████████████████████████████████ 100%              ║
 ║                                                                              ║
@@ -160,7 +160,9 @@ Disconnecting plays a glitch collapse across the full terminal, then holds “SI
 
 An orange hint below the content shows whether there is more above or below. Narrow terminals hide the inspector and, below 60 columns, the menu to give the content room. The header still shows the active section; use `h/l` to switch sections and `?` for controls. Resizing preserves the scroll offset within the current content.
 
+<!-- puneet.space has expired and the terminal version is not hosted right now.
 Use `ssh puneet.space` in an interactive terminal. PTY shell requests and terminal-wrapper exec requests both open the portfolio; supplied bootstrap commands are ignored and never executed. Remote shell commands, file transfer and forwarding remain unavailable. If a terminal's own integration still interferes, `command ssh -tt puneet.space` bypasses shell wrappers.
+-->
 
 Terminal messages use Resend. `RESEND_FROM` must use a domain that is **verified**, not merely added, in the same Resend account as `RESEND_API_KEY`. Permanent provider rejections preserve the draft and show a direct email alternative; the server logs the HTTP status and a safe reason without visitor content or credentials.
 
@@ -244,7 +246,7 @@ puneet-portfolio/
 │   │   │   │   ├── Experience.jsx    # Timeline
 │   │   │   │   ├── Projects.jsx      # Projects
 │   │   │   │   ├── Skills.jsx        # Tech stack
-│   │   │   │   └── Contact.jsx       # Form + SSH CTA
+│   │   │   │   └── Contact.jsx       # Contact form
 │   │   │   └── ui/
 │   │   │       ├── Navbar.jsx        # Navigation
 │   │   │       ├── GlyphPortrait.jsx # The portrait
@@ -292,6 +294,7 @@ puneet-portfolio/
 
 ## `> DEPLOYMENT PROTOCOLS`
 
+<!-- Not hosted right now.
 ### Terminal Deployment (DigitalOcean + Docker)
 
 Follow the [DigitalOcean deployment guide](terminal/deploy/DIGITALOCEAN.md) to deploy through GitHub Actions and connect `ssh puneet.space`.
@@ -299,6 +302,7 @@ Follow the [DigitalOcean deployment guide](terminal/deploy/DIGITALOCEAN.md) to d
 The workflow builds and tests the image, updates only the portfolio container, and rolls back an unhealthy release. Deployment stays disabled until `CONSOLE_DEPLOY_ENABLED=true` and the required GitHub secrets are configured.
 
 > ⚠️ Keep admin SSH and deployment automation on the Droplet's primary IP; the reserved IP serves the portfolio on port **22**. The guide covers container isolation, persistent host keys, and DNS.
+-->
 
 ### Web Deployment (Vercel)
 

@@ -1,7 +1,6 @@
 import { useState, useSyncExternalStore } from 'react'
 import { socialLinks } from '../../data/portfolio'
 import GlyphPortrait from '../ui/GlyphPortrait'
-import CopyCommand from '../ui/CopyCommand'
 
 // On phones the portrait would sit below the form, out of sight while you type, so it isn't drawn there.
 const phone = '(max-width: 719px)'
@@ -91,14 +90,11 @@ export default function Contact() {
             <a className="text-link" href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
-        <div className="contact-portrait">
-          {!isPhone && <GlyphPortrait rows={92} chars={formData.message.slice(-160)} sent={status === 'success'} />}
-          <div className="ssh">
-            <h3>There’s a terminal version too</h3>
-            <p>Same portfolio, no browser. Run this:</p>
-            <CopyCommand />
+        {!isPhone && (
+          <div className="contact-portrait">
+            <GlyphPortrait rows={92} chars={formData.message.slice(-160)} sent={status === 'success'} />
           </div>
-        </div>
+        )}
       </div>
     </section>
   )

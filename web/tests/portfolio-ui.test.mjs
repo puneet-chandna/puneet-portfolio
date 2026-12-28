@@ -60,13 +60,6 @@ test('navbar exposes an accessible mobile menu', async () => {
   assert.match(navbar, /aria-label="Close photo preview"/)
 })
 
-test('the terminal command shown is the one that gets copied', async () => {
-  const command = await readSource('src/components/ui/CopyCommand.jsx')
-
-  assert.match(command, /<code>ssh puneet\.space<\/code>/)
-  assert.match(command, /clipboard\.writeText\('ssh puneet\.space'\)/)
-})
-
 test('keyboard focus is visible and reduced motion is respected', async () => {
   const styles = await readSource('src/styles/index.css')
 
