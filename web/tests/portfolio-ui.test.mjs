@@ -113,9 +113,11 @@ test('the page renders its content without WebGL', async () => {
     assert.match(html, /role="status"/)
     const about = html.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)[0]
     assert.match(about, /Product Developer at Hyr\.works/)
-    assert.match(about, /McDonald’s India/)
-    assert.match(html, /transcribes and translates them/)
-    assert.match(html, /part of the transcript behind it/)
+    assert.doesNotMatch(about, /McDonald/, 'product details belong in Experience')
+    assert.match(html, /records, transcribes, and translates interviews/)
+    assert.match(html, /part of the transcript behind it/, 'collapsed text stays in the page')
+    assert.match(html, /<button[^>]*aria-expanded="false" aria-controls="job-4"[^>]*>Read more<\/button>/)
+    assert.match(html, /id="job-4"/)
   } finally {
     await server.close()
   }
@@ -131,6 +133,7 @@ test('page metadata is consistent and its images exist', async () => {
   for (const [, description] of descriptions) {
     assert.equal(description, descriptions[0][1])
     assert.match(description, /Software engineer at Hyr\.works/)
+    assert.ok(description.length <= 155, 'search results cut longer descriptions')
   }
   for (const file of ['og-image.webp', 'puneet.webp', 'puneet-relief.webp', 'puneet-192.png', 'professional-cloud-architect-certification.png']) {
     await stat(new URL(`../public/${file}`, import.meta.url))

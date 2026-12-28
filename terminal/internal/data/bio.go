@@ -12,16 +12,17 @@ I build AI products, backends, and the occasional thing that runs in a terminal.
 CURRENT WORK:
   I've been at Hyr.works, an AI recruiting platform, since March 2026.
 
-  I built three of its products. Hyr Agent finds, contacts and screens candidates. Hyr Live is a Chrome extension that helps interviewers during a call by suggesting what to ask next. Hyr Assessments, made for McDonald's India, scores recorded interviews and shows the part of the transcript behind each score.
+  I build and run its main hiring tools: an assistant that finds and screens candidates, a browser extension that helps interviewers during a call, and interview scoring you can trace back to the transcript.
 
 TECH ARSENAL:
   Python     Rust        Go
-  TypeScript JavaScript  C++
-  Node.js    React       Next.js
-  FastAPI    MongoDB     PostgreSQL
-  Supabase   AWS/GCP     Docker
-  Linux/Git  Applied AI  AI Agents
-  Machine Learning      PyTorch
+  TypeScript JavaScript  Java
+  C++        Node.js     React
+  Next.js    FastAPI     MongoDB
+  PostgreSQL Supabase    AWS/GCP
+  Docker     Linux/Git   TensorFlow
+  LLMs       AI Agents
+  Machine Learning
 
 ALSO WORKED WITH:
   • Cryptography (AES/SHA-512)
@@ -39,17 +40,19 @@ func GetExperience() string {
 
 • Product Developer @ Hyr.works (Zofa AI Solutions Pvt. Ltd.)
   Mar 2026 - Present
-  I built Hyr Agent, a recruiting assistant you can chat with. It finds candidates, reaches out, screens them over voice and schedules interviews, with a person approving the steps that need it.
+  I built three of the platform's products and help keep the whole thing running.
 
-  Hyr Live is mine as well, a Chrome extension for interviewers. During a call it shows the candidate's background and suggests questions and follow-ups, using the job description, the resume and what's being said.
+  Hyr Agent: A recruiting assistant you can chat with. It finds candidates, reaches out, screens them over voice, and schedules interviews, with a person approving the steps that need it.
 
-  Then there's Hyr Assessments for McDonald's India, which I built on my own, from the database through to production. It records interviews, transcribes and translates them, and scores both the candidate and the interviewer against set criteria. Every score comes with the part of the transcript behind it, so reviewers can check it.
+  Hyr Live: A Chrome extension that helps interviewers during a call. It shows the candidate's background and suggests questions and follow-ups, using the job description, the resume, and what's being said.
 
-  I also helped the team build multi-stage AI interviews that can be customized for each role.
+  Hyr Assessments: Interview scoring for McDonald's India, which I built on my own, from the database through to production. It records, transcribes, and translates interviews, then scores both the candidate and the interviewer against set criteria. Every score comes with the part of the transcript behind it, so reviewers can check it.
 
-  A good part of the job is keeping all of this running. I've fixed 100+ bugs I found myself and 20+ that clients reported, locked down access so customers can't see each other's data, and set up monitoring and alerts across five services. I also rebuilt interview recording to save in two-minute chunks, so a dropped connection doesn't cost you the whole interview.
+  Custom interviews: I helped build multi-stage AI interviews that can be set up differently for each role.
 
-  The hyr.works website is mine too. I went through 16+ prototypes before settling on one.
+  Reliability and security: I locked down access so customers can't see each other's data, and set up monitoring and alerts across five services. I also rebuilt interview recording to save in two-minute chunks, so a dropped connection doesn't cost you the whole interview.
+
+  Website: I designed and built the company's site.
 
   Stack: Next.js, Java, Python, PostgreSQL, Supabase, FFmpeg, Grafana, Sentry
 
@@ -61,19 +64,19 @@ func GetExperience() string {
 
 • Research Intern @ CeAT, VIT Chennai
   May 2025 - Jul 2025
-  I worked on VM placement: deciding which physical server each virtual machine should run on. I built a simulation framework to test the Hippopotamus Optimization algorithm (yes, that's its real name) across different data center setups, with experiments that can be re-run and checked.
+  I worked on VM placement: deciding which physical server each virtual machine should run on. I built a simulation framework to test the Hippopotamus Optimization algorithm (yes, that's its real name) across different data center setups, with reproducible experiments.
 
   Stack: Java, CloudSim Plus
 
 • Full Stack Developer Intern @ Daira Edtech
   Dec 2024 - Feb 2025
-  I built an activity management system for faculty and external reviewers, each with their own level of access. I also cleaned up the student progress code and added server-side tests to deal with API errors.
+  I built an activity management system for faculty and external reviewers, each with their own level of access. I also cleaned up the student progress code and added server-side tests to catch API errors.
 
   Stack: Node.js, MongoDB, JWT
 
 • Web Development Intern @ IIT Bombay
-  Sept 2024 - Oct 2024
-  I cut data payloads by 90% for people on slow connections, sped up database queries and added input validation.
+  Sep 2024 - Oct 2024
+  I cut data payloads by 90% for people on slow connections, sped up database queries, and added input validation.
 
   Stack: Node.js, Joi
 `

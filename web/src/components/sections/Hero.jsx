@@ -20,10 +20,12 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-controls">
-          <label htmlFor="glyphs">Type to redraw me</label>
-          <input id="glyphs" value={chars} maxLength={48} spellCheck="false" autoComplete="off" autoCapitalize="off"
-            onChange={event => setChars(event.target.value)} onFocus={event => event.target.select()}
-            onBlur={() => { if (!chars.trim()) setChars(DEFAULT_CHARS) }} />
+          <div className="redraw">
+            <label htmlFor="glyphs">Type to redraw me</label>
+            <input id="glyphs" value={chars} maxLength={48} spellCheck="false" autoComplete="off" autoCapitalize="off"
+              onChange={event => setChars(event.target.value)} onFocus={event => event.target.select()}
+              onBlur={() => { if (!chars.trim()) setChars(DEFAULT_CHARS) }} />
+          </div>
           <Phosphor />
         </div>
       </div>

@@ -268,10 +268,8 @@ export function movieMoods(cols, rows) {
       const [x, y] = [0, 1].map(axis => film.from[axis] + (film.to[axis] - film.from[axis]) * ease)
       put(Math.round(x * (cols - 1)), Math.round(clamp(y, 0, 1) * (rows - 1)), film.char, k < 0.5 ? 1 : film.mixed ? 3 : 2)
     }
-    if (sorted > 0.95) {
-      moods.forEach(([name, x, y]) => put(Math.round(x * cols - name.length / 2), Math.round(y * rows), ` ${name} `, 2))
-      put(Math.round(cols / 2 - 6), Math.round(rows * 0.46), ' mixed (%) ', 3)
-    }
+    moods.forEach(([name, x, y]) => put(Math.round(x * cols - name.length / 2), Math.round(y * rows), ` ${name} `, 2))
+    put(Math.round(cols / 2 - 6), Math.round(rows * 0.46), ' mixed (%) ', 3)
   }
 }
 

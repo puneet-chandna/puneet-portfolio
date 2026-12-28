@@ -7,12 +7,12 @@ export const projects = [
     year: 2026,
     url: "https://github.com/puneet-chandna/0DTE-dealer-gamma",
     figure: "gammaExposure",
-    figureLabel: "Bar chart of gamma exposure by strike, with a moving spot price and the zero gamma strike marked"
+    figureLabel: "Bar chart of 0DTE gamma exposure by strike, with a moving spot price and the zero gamma strike marked"
   },
   {
     id: 8,
     name: "Lattora",
-    description: "A terminal app for running VM placement experiments: which virtual machine should go on which server? Compare four algorithms, watch a run as it happens, and come back to the inputs and results later. Works offline on Linux and Apple Silicon Macs.",
+    description: "A terminal app for running VM placement experiments: which virtual machine should go on which server? Compare four algorithms, watch a run live, and save the inputs and results to come back to later. Works offline on Linux and Apple Silicon Macs.",
     stack: ["Python", "Textual", "Java 21", "CloudSim Plus"],
     year: 2026,
     url: "https://github.com/puneet-chandna/Lattora",
@@ -32,7 +32,7 @@ export const projects = [
   {
     id: 9,
     name: "Requests Native",
-    description: "An unofficial Rust rewrite of Python’s Requests library that keeps the same API, right down to sessions, streaming, errors and custom adapters. You can also skip Python and use the HTTP engine directly from Rust.",
+    description: "An unofficial Rust rewrite of Python’s Requests library that mirrors its API, including sessions, streaming, errors, and custom adapters. You can also skip Python and use the HTTP engine directly from Rust.",
     stack: ["Rust", "Python", "PyO3", "Tokio"],
     year: 2026,
     url: "https://github.com/puneet-chandna/requests-native",
@@ -52,22 +52,22 @@ export const projects = [
   {
     id: 3,
     name: "Emotion-Aware Movie Recommender",
-    description: "A research notebook that reads plot descriptions and labels movies by mood, including mixed ones, then charts how they group together.",
+    description: "A research notebook that reads plot descriptions, labels movies by mood, including mixed moods, and charts how they group together.",
     stack: ["Python", "Sentence-BERT", "spaCy", "Jupyter"],
     year: 2025,
     url: "https://github.com/puneet-chandna/Emotion-Aware-Movie-Recommendation-System-Using-Hybrid-Emotional-States",
     figure: "movieMoods",
-    figureLabel: "Films drifting into clusters for joy, fear and sadness, with mixed moods in between"
+    figureLabel: "Films drifting into clusters for joy, fear, and sadness, with mixed moods in between"
   },
   {
     id: 4,
     name: "Crop Stress Detection Model",
-    description: "Spots salt stress in paddy and okra from lab measurements of the plants. It combines an attention LSTM with XGBoost and reads eight days of data at a time. It got 97% accuracy on 12 plants it had never seen.",
-    stack: ["Python", "LSTM", "XGBoost", "Scikit-learn", "Attention"],
+    description: "Spots salt stress in paddy and okra from lab measurements of the plants. It combines an attention LSTM with XGBoost and reads eight days of data at a time. On 12 plants it had never seen, it got 97% of those eight-day windows right.",
+    stack: ["Python", "TensorFlow", "XGBoost", "Scikit-learn"],
     year: 2025,
     url: "https://github.com/puneet-chandna/Crop-Stress-Detection-Model",
     figure: "cropStress",
-    figureLabel: "An eight-day window sliding over two plants’ readings and labelling each one healthy or stressed"
+    figureLabel: "An eight-day window sliding over two plants’ readings and labeling each one healthy or stressed"
   },
   {
     id: 5,
@@ -88,12 +88,37 @@ export const experience = [
     company: "Hyr.works (Zofa AI Solutions Pvt. Ltd.)",
     date: "Mar 2026 – Present",
     description: [
-      "I built Hyr Agent, a recruiting assistant you can chat with. It finds candidates, reaches out, screens them over voice and schedules interviews, with a person approving the steps that need it.",
-      "Hyr Live is mine as well, a Chrome extension for interviewers. During a call it shows the candidate’s background and suggests questions and follow-ups, using the job description, the resume and what’s being said.",
-      "Then there’s Hyr Assessments for McDonald’s India, which I built on my own, from the database through to production. It records interviews, transcribes and translates them, and scores both the candidate and the interviewer against set criteria. Every score comes with the part of the transcript behind it, so reviewers can check it.",
-      "I also helped the team build multi-stage AI interviews that can be customized for each role.",
-      "A good part of the job is keeping all of this running. I’ve fixed 100+ bugs I found myself and 20+ that clients reported, locked down access so customers can’t see each other’s data, and set up monitoring and alerts across five services. I also rebuilt interview recording to save in two-minute chunks, so a dropped connection doesn’t cost you the whole interview.",
-      "The hyr.works website is mine too. I went through 16+ prototypes before settling on one."
+      "I built three of the platform’s products and help keep the whole thing running."
+    ],
+    // On phones only each summary shows until "Read more" is pressed.
+    highlights: [
+      {
+        name: "Hyr Agent",
+        summary: "A recruiting assistant you can chat with.",
+        details: "It finds candidates, reaches out, screens them over voice, and schedules interviews, with a person approving the steps that need it."
+      },
+      {
+        name: "Hyr Live",
+        summary: "A Chrome extension that helps interviewers during a call.",
+        details: "It shows the candidate’s background and suggests questions and follow-ups, using the job description, the resume, and what’s being said."
+      },
+      {
+        name: "Hyr Assessments",
+        summary: "Interview scoring for McDonald’s India, which I built on my own, from the database through to production.",
+        details: "It records, transcribes, and translates interviews, then scores both the candidate and the interviewer against set criteria. Every score comes with the part of the transcript behind it, so reviewers can check it."
+      },
+      {
+        name: "Custom interviews",
+        details: "I helped build multi-stage AI interviews that can be set up differently for each role."
+      },
+      {
+        name: "Reliability and security",
+        details: "I locked down access so customers can’t see each other’s data, and set up monitoring and alerts across five services. I also rebuilt interview recording to save in two-minute chunks, so a dropped connection doesn’t cost you the whole interview."
+      },
+      {
+        name: "Website",
+        details: "I designed and built the company’s site."
+      }
     ],
     stack: ["Next.js", "Java", "Python", "PostgreSQL", "Supabase", "FFmpeg", "Grafana", "Sentry"]
   },
@@ -113,17 +138,17 @@ export const experience = [
     company: "Centre for e-Automation Technologies (CeAT), VIT Chennai",
     date: "May 2025 – Jul 2025",
     description: [
-      "I worked on VM placement: deciding which physical server each virtual machine should run on. I built a simulation framework to test the Hippopotamus Optimization algorithm (yes, that’s its real name) across different data center setups, with experiments that can be re-run and checked."
+      "I worked on VM placement: deciding which physical server each virtual machine should run on. I built a simulation framework to test the Hippopotamus Optimization algorithm (yes, that’s its real name) across different data center setups, with reproducible experiments."
     ],
     stack: ["Java", "CloudSim Plus"]
   },
   {
     id: 2,
     title: "Full Stack Developer Intern",
-    company: "Daira Edtech Pvt Limited",
+    company: "Daira Edtech Pvt. Ltd.",
     date: "Dec 2024 – Feb 2025",
     description: [
-      "I built an activity management system for faculty and external reviewers, each with their own level of access. I also cleaned up the student progress code and added server-side tests to deal with API errors."
+      "I built an activity management system for faculty and external reviewers, each with their own level of access. I also cleaned up the student progress code and added server-side tests to catch API errors."
     ],
     stack: ["Node.js", "MongoDB", "JWT"]
   },
@@ -131,20 +156,20 @@ export const experience = [
     id: 3,
     title: "Web Development Intern",
     company: "Indian Institute of Technology Bombay (IIT Bombay)",
-    date: "Sept 2024 – Oct 2024",
+    date: "Sep 2024 – Oct 2024",
     description: [
-      "I cut data payloads by 90% for people on slow connections, sped up database queries and added input validation."
+      "I cut data payloads by 90% for people on slow connections, sped up database queries, and added input validation."
     ],
     stack: ["Node.js", "Joi"]
   }
 ];
 
 export const skills = [
-  { group: "Languages", items: ["Python", "Rust", "TypeScript", "JavaScript", "Go", "C++"] },
+  { group: "Languages", items: ["Python", "Rust", "TypeScript", "JavaScript", "Go", "Java", "C++"] },
   { group: "Web and backend", items: ["React", "Next.js", "Node.js", "FastAPI"] },
   { group: "Data", items: ["PostgreSQL", "MongoDB", "Supabase"] },
   { group: "Cloud and tools", items: ["AWS", "Google Cloud", "Docker", "Linux", "Git"] },
-  { group: "AI", items: ["Applied AI", "AI agents", "Machine learning", "PyTorch"] }
+  { group: "AI", items: ["LLMs", "AI agents", "Machine learning", "TensorFlow"] }
 ];
 
 export const featuredCert = {
@@ -154,17 +179,6 @@ export const featuredCert = {
   badge: "/professional-cloud-architect-certification.png",
   url: "https://www.credly.com/badges/5be24c81-d882-476b-bd82-0504a3ab46f3/public_url"
 };
-
-export const courseCerts = [
-  { name: "Introduction to Cybersecurity", issuer: "Cisco" },
-  { name: "Introduction to Packet Tracer", issuer: "Cisco" },
-  { name: "Load Balancing on Compute Engine", issuer: "Google Cloud" },
-  { name: "C++ Intermediate", issuer: "Sololearn" },
-  { name: "HTML and CSS in Depth", issuer: "Coursera" },
-  { name: "Programming with JavaScript", issuer: "Coursera" },
-  { name: "React Basics", issuer: "Coursera" },
-  { name: "SQL Course", issuer: "Coursera" }
-];
 
 export const credlyProfile = "https://www.credly.com/users/puneet-chandna.ea5ad5b2";
 

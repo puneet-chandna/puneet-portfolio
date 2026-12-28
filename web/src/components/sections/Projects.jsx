@@ -5,7 +5,6 @@ export default function Projects() {
   return (
     <section className="section wrap" id="projects" tabIndex="-1">
       <h2>Projects</h2>
-      <p className="lead">The pictures are small simulations of what each project does, running in your browser. They aren’t screenshots, and their numbers are made up.</p>
       <div className="projects">
         {projects.map((project, index) => (
           <article key={project.id} className={index < 4 ? 'project large' : 'project'}>

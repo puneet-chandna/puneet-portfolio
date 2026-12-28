@@ -1,13 +1,22 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { socialLinks } from '../../data/portfolio'
 import GlyphPortrait from '../ui/GlyphPortrait'
 import CopyCommand from '../ui/CopyCommand'
+
+// On phones the portrait would sit below the form, out of sight while you type, so it isn't drawn there.
+const phone = '(max-width: 899px)'
+const watchPhone = onChange => {
+  const query = window.matchMedia(phone)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('')
+  const isPhone = useSyncExternalStore(watchPhone, () => window.matchMedia(phone).matches, () => false)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -53,7 +62,7 @@ export default function Contact() {
       <h2>Get in touch</h2>
       <div className="contact">
         <div>
-          <p className="lead">Have a project to discuss? Send a message or email me at{' '}
+          <p className="lead">Hiring, building something interesting, or just want to talk? Send a message or email me at{' '}
             <a className="text-link" href={`mailto:${socialLinks.email}`}>{socialLinks.email}</a>.
           </p>
           <form className="form" onSubmit={handleSubmit} aria-busy={status === 'sending'}>
@@ -70,7 +79,7 @@ export default function Contact() {
               <textarea rows="5" {...field('message')} />
             </div>
             <button type="submit" className="button primary" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending' : 'Send message'}
+              {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
             <div role="status" aria-live="polite" aria-atomic="true">
               {status === 'success' && <p>Message sent. Thanks!</p>}
@@ -83,7 +92,7 @@ export default function Contact() {
           </div>
         </div>
         <div className="contact-portrait">
-          <GlyphPortrait rows={92} chars={formData.message.slice(-160)} sent={status === 'success'} />
+          {!isPhone && <GlyphPortrait rows={92} chars={formData.message.slice(-160)} sent={status === 'success'} />}
           <div className="ssh">
             <h3>There’s a terminal version too</h3>
             <p>Same portfolio, no browser. Run this:</p>

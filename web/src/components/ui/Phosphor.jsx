@@ -17,7 +17,7 @@ export default function Phosphor() {
   }
   return (
     <fieldset className="phosphor">
-      <legend className="visually-hidden">Screen color</legend>
+      <legend className="visually-hidden">Color theme</legend>
       {phosphors.map(name => (
         <label key={name} className={`phosphor-${name}`}>
           <input type="radio" name="phosphor" value={name} checked={current === name} onChange={() => choose(name)} />

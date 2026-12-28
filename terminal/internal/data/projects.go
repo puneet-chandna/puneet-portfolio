@@ -21,7 +21,7 @@ func GetProjects() []Project {
 		},
 		{
 			Name:        "Lattora",
-			Description: "A terminal app for running VM placement experiments: which virtual machine should go on which server? Compare four algorithms, watch a run as it happens, and come back to the inputs and results later. Works offline on Linux and Apple Silicon Macs.",
+			Description: "A terminal app for running VM placement experiments: which virtual machine should go on which server? Compare four algorithms, watch a run live, and save the inputs and results to come back to later. Works offline on Linux and Apple Silicon Macs.",
 			Stack:       []string{"Python", "Textual", "Java 21", "CloudSim Plus"},
 			Year:        2026,
 			Status:      "Live",
@@ -37,7 +37,7 @@ func GetProjects() []Project {
 		},
 		{
 			Name:        "Requests Native",
-			Description: "An unofficial Rust rewrite of Python's Requests library that keeps the same API, right down to sessions, streaming, errors and custom adapters. You can also skip Python and use the HTTP engine directly from Rust.",
+			Description: "An unofficial Rust rewrite of Python's Requests library that mirrors its API, including sessions, streaming, errors, and custom adapters. You can also skip Python and use the HTTP engine directly from Rust.",
 			Stack:       []string{"Rust", "Python", "PyO3", "Tokio"},
 			Year:        2026,
 			Status:      "Live",
@@ -53,7 +53,7 @@ func GetProjects() []Project {
 		},
 		{
 			Name:        "Emotion-Aware Movie Recommender",
-			Description: "A research notebook that reads plot descriptions and labels movies by mood, including mixed ones, then charts how they group together.",
+			Description: "A research notebook that reads plot descriptions, labels movies by mood, including mixed moods, and charts how they group together.",
 			Stack:       []string{"Python", "Sentence-BERT", "spaCy", "Jupyter"},
 			Year:        2025,
 			Status:      "Live",
@@ -61,8 +61,8 @@ func GetProjects() []Project {
 		},
 		{
 			Name:        "Crop Stress Detection Model",
-			Description: "Spots salt stress in paddy and okra from lab measurements of the plants. It combines an attention LSTM with XGBoost and reads eight days of data at a time. It got 97% accuracy on 12 plants it had never seen.",
-			Stack:       []string{"Python", "LSTM", "XGBoost", "Scikit-learn", "Attention"},
+			Description: "Spots salt stress in paddy and okra from lab measurements of the plants. It combines an attention LSTM with XGBoost and reads eight days of data at a time. On 12 plants it had never seen, it got 97% of those eight-day windows right.",
+			Stack:       []string{"Python", "TensorFlow", "XGBoost", "Scikit-learn"},
 			Year:        2025,
 			Status:      "Live",
 			URL:         "https://github.com/puneet-chandna/Crop-Stress-Detection-Model",
