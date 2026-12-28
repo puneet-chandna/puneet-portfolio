@@ -7,7 +7,7 @@ const loadImage = src => new Promise((resolve, reject) => {
   image.onerror = reject
   image.src = src
 })
-const wide = () => window.innerWidth >= 800
+const wide = () => window.innerWidth >= 720
 
 // `scrollAway` lets the portrait sink back into the floor as soon as the page scrolls. It is for the top of the page.
 // `sent` sends it upward, for the contact form.

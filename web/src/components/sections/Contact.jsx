@@ -4,7 +4,7 @@ import GlyphPortrait from '../ui/GlyphPortrait'
 import CopyCommand from '../ui/CopyCommand'
 
 // On phones the portrait would sit below the form, out of sight while you type, so it isn't drawn there.
-const phone = '(max-width: 899px)'
+const phone = '(max-width: 719px)'
 const watchPhone = onChange => {
   const query = window.matchMedia(phone)
   query.addEventListener('change', onChange)

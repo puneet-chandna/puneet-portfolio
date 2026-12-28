@@ -115,25 +115,27 @@ input, textarea, button { font: inherit; color: inherit; }
 .photo-dialog img { display: block; width: 100%; height: auto; margin-bottom: 16px; }
 
 /* Hero */
-.hero { position: relative; height: calc(100svh - var(--bar)); min-height: 600px; overflow: hidden; }
+.hero { position: relative; height: calc(100svh - var(--bar)); min-height: 360px; overflow: hidden; }
 .portrait { position: absolute; inset: 0; }
+/* When the page is short, end the portrait higher so the controls don't sit on it. */
+.hero .portrait { bottom: max(0px, 240px - 32%); }
 .portrait canvas { display: block; width: 100%; height: 100%; }
 .portrait pre {
   position: absolute; left: 70%; top: 44%; transform: translate(-50%, -50%);
   color: var(--accent); font: 400 min(0.45vw, 0.7svh)/0.95 var(--mono); font-stretch: 75%;
 }
 .hero-grid {
-  position: relative; height: 100%; padding-bottom: 48px;
+  position: relative; height: 100%; padding-bottom: min(48px, 6svh);
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px;
   pointer-events: none;
 }
 .hero-grid a, .hero-grid button, .hero-grid input, .hero-grid label, .hero-grid code { pointer-events: auto; }
 h1 {
-  font: 400 clamp(2.75rem, 7.4vw, 7rem)/0.95 var(--mono);
+  font: 400 clamp(2.75rem, min(7.4vw, 15svh), 7rem)/0.95 var(--mono);
   font-stretch: 75%; letter-spacing: -0.06em;
   max-width: 7ch; margin-left: -0.06em;
 }
-.tagline { margin-block: 28px 32px; max-width: 27ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; color: var(--ink); }
+.tagline { margin-block: min(28px, 4svh) min(32px, 4.5svh); max-width: 27ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .actions .command { margin-left: 12px; }
 .hero-controls { width: 288px; }
@@ -223,29 +225,38 @@ h1 {
 .footer { display: flex; justify-content: space-between; gap: 24px; padding-block: 96px 40px; color: var(--dim); }
 .footer a:hover { color: var(--ink); }
 
-@media (max-width: 899px) {
-  .nav-links { gap: 22px; }
+/* Narrow desktop: a split window, a tablet, or a browser zoomed to 125%. Same layout, less space between things. */
+@media (max-width: 959px) {
+  .nav-links { gap: 18px; font-size: 0.9375rem; }
   .hero-grid { gap: 24px; }
-  .hero-controls { width: 220px; }
+  .hero-controls { width: 200px; }
+  .actions { gap: 8px; }
+  .actions .button { padding-inline: 16px; }
   .actions .command { margin-left: 0; }
-  .about, .job, .contact, .projects, .project.large, .skills > div { grid-template-columns: minmax(0, 1fr); }
-  .job-head { position: static; }
-  .projects { gap: 72px; margin-top: 48px; }
-  .project.large { gap: 24px; }
+  .about, .job, .skills > div { column-gap: 40px; }
+  .projects { gap: 72px 32px; }
+  .project.large { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px; }
+  .contact { column-gap: 48px; }
 }
-@media (max-width: 799px) {
+@media (max-width: 719px) {
   .nav-links { display: none; }
   .menu-toggle { display: block; }
   .mobile-menu:not([hidden]) { display: grid; padding-bottom: 24px; font-size: 1.5rem; }
   .mobile-menu a { padding-block: 10px; }
   .hero { height: auto; min-height: 0; padding-bottom: 8px; }
-  .hero .portrait { position: relative; height: min(58svh, 110vw); }
+  .hero .portrait { position: relative; height: max(200px, min(58svh, 100svh - 350px, 110vw)); }
   .portrait pre { left: 50%; top: 50%; font-size: min(0.8vw, 0.5svh); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); height: auto; gap: 32px; padding-block: 8px 0; }
   .hero-controls { width: 100%; }
   .redraw { display: none; }
   .actions .command { flex-basis: 100%; }
+  .about, .job, .contact, .projects, .project.large, .skills > div { grid-template-columns: minmax(0, 1fr); }
   .job { scroll-margin-top: 40px; }
+  .job-head { position: static; }
+  .projects { margin-top: 48px; }
+  .project.large { gap: 24px; }
+  .actions { gap: 12px; }
+  .actions .button { padding-inline: 20px; }
   .highlights:not(.open) .more { display: none; }
   .read-more { display: block; }
 }
