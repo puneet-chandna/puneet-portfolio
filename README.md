@@ -39,7 +39,6 @@ IDENTITY:    ████████████████ VERIFIED
 
 [![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)](https://golang.org)
 [![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://reactjs.org)
-[![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)](https://threejs.org)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
 
 </div>
@@ -79,10 +78,10 @@ This isn't just a portfolio. It's a **statement**. A monument to the fact that I
 │   ║   ┌─────────────────┐         ┌─────────────────────────────┐    ║     │
 │   ║   │   SSH SERVER    │◄───────►│      WEB APPLICATION        │    ║     │
 │   ║   │                 │         │                             │    ║     │
-│   ║   │  • Go + Wish    │         │  • React + Three.js         │    ║     │
-│   ║   │  • Bubble Tea   │         │  • WebGL Postprocessing     │    ║     │
-│   ║   │  • Lipgloss     │         │  • Framer Motion            │    ║     │
-│   ║   │                 │         │  • Particle Physics         │    ║     │
+│   ║   │  • Go + Wish    │         │  • React + Vite             │    ║     │
+│   ║   │  • Bubble Tea   │         │  • Raw WebGL2, no 3D library│    ║     │
+│   ║   │  • Lipgloss     │         │  • Portrait made of text    │    ║     │
+│   ║   │                 │         │  • Live project simulations │    ║     │
 │   ║   └────────┬────────┘         └──────────────┬──────────────┘    ║     │
 │   ║            │                                 │                    ║     │
 │   ║            └─────────────┬───────────────────┘                    ║     │
@@ -206,37 +205,12 @@ ssh localhost -p 2222
 
 </div>
 
-### 3D Scene Components
+### One grid of characters
 
-```javascript
-// THE UNHOLY TRINITY OF VISUAL CHAOS
-<ParticleField count={1500} />  // 1500 floating particles
-<TronGrid size={80} />          // Glowing floor grid
-<GlowingOrbs count={6} />       // Floating energy spheres
-```
+- `web/src/lib/glyphScene.js` turns `puneet.webp` into a 3D bust, then redraws it every frame as thousands of text characters standing on a character grid, with raw WebGL2. The depth comes from `puneet-relief.webp`. If the photo changes, run `web/scripts/bake-relief.py` to make a new one. Without WebGL it falls back to plain text.
+- `web/src/lib/figures.js` holds a small simulation for each project, such as first fit against best fit for Lattora. They illustrate the idea; their numbers are made up.
+- Both stop when off screen and hold still when the visitor asks for reduced motion.
 
-### Visual Effects Pipeline
-
-```
-┌────────────┐    ┌────────────┐    ┌────────────┐    ┌────────────┐
-│  SCENE     │───►│   BLOOM    │───►│ CHROMATIC  │───►│  OUTPUT    │
-│            │    │  PASS      │    │ ABERRATION │    │            │
-└────────────┘    └────────────┘    └────────────┘    └────────────┘
-      │                                                      │
-      │         << POSTPROCESSING PIPELINE >>                │
-      └──────────────────────────────────────────────────────┘
-```
-
-### Run Locally
-
-```bash
-cd web
-npm install   # Summon the dependencies
-npm run dev   # Ignite the grid
-
-# Your browser will transcend at:
-# http://localhost:5173
-```
 
 ---
 
@@ -264,20 +238,18 @@ puneet-portfolio/
 ├── web/                               # << THE WEBGL DIMENSION
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── canvas/
-│   │   │   │   ├── Scene.jsx         # Main R3F canvas
-│   │   │   │   ├── ParticleField.jsx # 1500 particles
-│   │   │   │   ├── TronGrid.jsx      # Floor grid
-│   │   │   │   └── GlowingOrbs.jsx   # Floating orbs
 │   │   │   ├── sections/
 │   │   │   │   ├── Hero.jsx          # Landing
 │   │   │   │   ├── About.jsx         # Bio
 │   │   │   │   ├── Experience.jsx    # Timeline
-│   │   │   │   ├── Projects.jsx      # Grid
+│   │   │   │   ├── Projects.jsx      # Projects
 │   │   │   │   ├── Skills.jsx        # Tech stack
 │   │   │   │   └── Contact.jsx       # Form + SSH CTA
 │   │   │   └── ui/
-│   │   │       └── Navbar.jsx        # Navigation
+│   │   │       ├── Navbar.jsx        # Navigation
+│   │   │       ├── GlyphPortrait.jsx # The portrait
+│   │   │       └── Figure.jsx        # Project simulations
+│   │   ├── lib/                      # Portrait engine and simulations
 │   │   ├── data/
 │   │   │   └── portfolio.js          # Content data
 │   │   └── styles/
@@ -305,9 +277,7 @@ puneet-portfolio/
 ### Web Stack
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Framer](https://img.shields.io/badge/Framer-0055FF?style=for-the-badge&logo=framer&logoColor=white)
 
 ### Integrations
 

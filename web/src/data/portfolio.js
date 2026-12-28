@@ -1,11 +1,3 @@
-import { 
-  SiPython, SiRust, SiTypescript, SiJavascript, SiGo, SiCplusplus, SiReact,
-  SiNodedotjs, SiNextdotjs, SiMongodb, SiPostgresql, 
-  SiDocker, SiLinux, SiGit,
-  SiPytorch, SiGooglecloud, SiFastapi, SiSupabase
-} from 'react-icons/si'
-import { FaAws, FaBrain, FaRobot } from 'react-icons/fa'
-
 export const projects = [
   {
     id: 7,
@@ -13,9 +5,9 @@ export const projects = [
     description: "A live dashboard for S&P 500 options that expire the same day. It estimates how much dealers will have to buy or sell as the index moves, and the price where that pressure flips direction. You can also replay past sessions and backtest against them.",
     stack: ["FastAPI", "Next.js", "PostgreSQL", "WebSocket"],
     year: 2026,
-    status: "Live",
     url: "https://github.com/puneet-chandna/0DTE-dealer-gamma",
-    image: "/projects/gex.webp"
+    figure: "gammaExposure",
+    figureLabel: "Bar chart of gamma exposure by strike, with a moving spot price and the zero gamma strike marked"
   },
   {
     id: 8,
@@ -23,10 +15,9 @@ export const projects = [
     description: "A terminal app for running VM placement experiments: which virtual machine should go on which server? Compare four algorithms, watch a run as it happens, and come back to the inputs and results later. Works offline on Linux and Apple Silicon Macs.",
     stack: ["Python", "Textual", "Java 21", "CloudSim Plus"],
     year: 2026,
-    status: "Live",
     url: "https://github.com/puneet-chandna/Lattora",
-    image: "/projects/lattora.png",
-    imageFit: "contain"
+    figure: "vmPlacement",
+    figureLabel: "The same virtual machines placed on servers by first fit and by best fit, side by side"
   },
   {
     id: 10,
@@ -34,10 +25,9 @@ export const projects = [
     description: "Reads a motor insurance policy PDF, works out the broker’s commission from the insurer’s rate card, and shows the exact cell it came from. If the evidence isn’t there, it says so instead of guessing. Built for Vaatun’s Insurance Rater Agent Challenge.",
     stack: ["Next.js", "TypeScript", "Supabase", "OCR"],
     year: 2026,
-    status: "Live",
     url: "https://github.com/puneet-chandna/ARGUS",
-    image: "/projects/argus.webp",
-    imageFit: "contain"
+    figure: "rateCard",
+    figureLabel: "A policy’s fuel and zone being looked up in a rate card until one cell is selected"
   },
   {
     id: 9,
@@ -45,9 +35,9 @@ export const projects = [
     description: "An unofficial Rust rewrite of Python’s Requests library that keeps the same API, right down to sessions, streaming, errors and custom adapters. You can also skip Python and use the HTTP engine directly from Rust.",
     stack: ["Rust", "Python", "PyO3", "Tokio"],
     year: 2026,
-    status: "Live",
     url: "https://github.com/puneet-chandna/requests-native",
-    image: "/projects/requests-native.png"
+    figure: "httpEngine",
+    figureLabel: "Python and Rust callers sharing one HTTP engine, with responses streaming back in chunks"
   },
   {
     id: 1,
@@ -55,9 +45,9 @@ export const projects = [
     description: "What if I could watch Shrek in my terminal? This plays any video as full-color text. You can switch character sets and trade detail for smoother playback.",
     stack: ["Python", "OpenCV", "NumPy", "ANSI"],
     year: 2025,
-    status: "Live",
     url: "https://github.com/puneet-chandna/ascii-video-insanity",
-    image: "/projects/ascii.webp"
+    figure: "asciiVideo",
+    figureLabel: "A rotating ring rendered in text characters"
   },
   {
     id: 3,
@@ -65,9 +55,9 @@ export const projects = [
     description: "A research notebook that reads plot descriptions and labels movies by mood, including mixed ones, then charts how they group together.",
     stack: ["Python", "Sentence-BERT", "spaCy", "Jupyter"],
     year: 2025,
-    status: "Live",
     url: "https://github.com/puneet-chandna/Emotion-Aware-Movie-Recommendation-System-Using-Hybrid-Emotional-States",
-    image: "/projects/movie.webp"
+    figure: "movieMoods",
+    figureLabel: "Films drifting into clusters for joy, fear and sadness, with mixed moods in between"
   },
   {
     id: 4,
@@ -75,9 +65,9 @@ export const projects = [
     description: "Spots salt stress in paddy and okra from lab measurements of the plants. It combines an attention LSTM with XGBoost and reads eight days of data at a time. It got 97% accuracy on 12 plants it had never seen.",
     stack: ["Python", "LSTM", "XGBoost", "Scikit-learn", "Attention"],
     year: 2025,
-    status: "Live",
     url: "https://github.com/puneet-chandna/Crop-Stress-Detection-Model",
-    image: "/projects/crop.webp"
+    figure: "cropStress",
+    figureLabel: "An eight-day window sliding over two plants’ readings and labelling each one healthy or stressed"
   },
   {
     id: 5,
@@ -85,9 +75,9 @@ export const projects = [
     description: "Give it survey data for a piece of land and it maps where water could collect or drain. It groups the land by slope and elevation, suggests where to dig swales and trenches, and lets you download the data and a report.",
     stack: ["Streamlit", "Python", "Plotly"],
     year: 2024,
-    status: "Live",
     url: "https://water-brakes.streamlit.app/",
-    image: "/projects/water.webp"
+    figure: "waterMap",
+    figureLabel: "Water drops running down a contour map and collecting in low ground"
   }
 ];
 
@@ -150,27 +140,11 @@ export const experience = [
 ];
 
 export const skills = [
-  { name: "Python", icon: SiPython, color: "#3776AB" },
-  { name: "Rust", icon: SiRust, color: "#DEA584" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-  { name: "Go", icon: SiGo, color: "#00ADD8" },
-  { name: "C++", icon: SiCplusplus, color: "#00599C" },
-  { name: "React", icon: SiReact, color: "#61DAFB" },
-  { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
-  { name: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
-  { name: "FastAPI", icon: SiFastapi, color: "#009688" },
-  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
-  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
-  { name: "Supabase", icon: SiSupabase, color: "#3ECF8E" },
-  { name: "AWS", icon: FaAws, color: "#FF9900" },
-  { name: "Google Cloud", icon: SiGooglecloud, color: "#4285F4" },
-  { name: "Docker", icon: SiDocker, color: "#2496ED" },
-  { name: "Linux", icon: SiLinux, color: "#FCC624" },
-  { name: "Git", icon: SiGit, color: "#F05032" },
-  { name: "Applied AI", icon: FaBrain, color: "#C084FC" },
-  { name: "AI Agents", icon: FaRobot, color: "#61DAFB" },
-  { name: "ML/PyTorch", icon: SiPytorch, color: "#EE4C2C" }
+  { group: "Languages", items: ["Python", "Rust", "TypeScript", "JavaScript", "Go", "C++"] },
+  { group: "Web and backend", items: ["React", "Next.js", "Node.js", "FastAPI"] },
+  { group: "Data", items: ["PostgreSQL", "MongoDB", "Supabase"] },
+  { group: "Cloud and tools", items: ["AWS", "Google Cloud", "Docker", "Linux", "Git"] },
+  { group: "AI", items: ["Applied AI", "AI agents", "Machine learning", "PyTorch"] }
 ];
 
 export const featuredCert = {
@@ -182,14 +156,14 @@ export const featuredCert = {
 };
 
 export const courseCerts = [
-  { name: "Introduction to Cybersecurity", issuer: "Cisco", color: "#049fd9" },
-  { name: "Introduction to Packet Tracer", issuer: "Cisco", color: "#049fd9" },
-  { name: "Load Balancing on Compute Engine", issuer: "Google Cloud", color: "#4285F4" },
-  { name: "C++ Intermediate", issuer: "Sololearn", color: "#41c473" },
-  { name: "HTML and CSS in Depth", issuer: "Coursera", color: "#0056d2" },
-  { name: "Programming with JavaScript", issuer: "Coursera", color: "#0056d2" },
-  { name: "React Basics", issuer: "Coursera", color: "#0056d2" },
-  { name: "SQL Course", issuer: "Coursera", color: "#0056d2" }
+  { name: "Introduction to Cybersecurity", issuer: "Cisco" },
+  { name: "Introduction to Packet Tracer", issuer: "Cisco" },
+  { name: "Load Balancing on Compute Engine", issuer: "Google Cloud" },
+  { name: "C++ Intermediate", issuer: "Sololearn" },
+  { name: "HTML and CSS in Depth", issuer: "Coursera" },
+  { name: "Programming with JavaScript", issuer: "Coursera" },
+  { name: "React Basics", issuer: "Coursera" },
+  { name: "SQL Course", issuer: "Coursera" }
 ];
 
 export const credlyProfile = "https://www.credly.com/users/puneet-chandna.ea5ad5b2";
