@@ -1,0 +1,42 @@
+<svg viewBox="0 0 440 778" role="img" aria-label="{{alt}}">
+  <text x="31" y="20" text-anchor="middle">Browser</text>
+  <text x="150" y="20" text-anchor="middle">Next.js</text>
+  <text x="292" y="20" text-anchor="middle">PostgreSQL</text>
+  <text x="404" y="20" text-anchor="middle">OpenAI</text>
+  <path class="life" d="M31 34V774"/>
+  <path class="life" d="M150 34V774"/>
+  <path class="life" d="M292 34V774"/>
+  <path class="life" d="M404 34V774"/>
+  <text class="lane halo" x="0" y="76">A search</text>
+  <path class="go" d="M31 120H148M142 115L148 120L142 125"/>
+  <text class="note halo" x="90.5" y="111" text-anchor="middle">query, filters</text>
+  <path class="go" d="M150 160H290M284 155L290 160L284 165"/>
+  <text class="note halo" x="221.0" y="151" text-anchor="middle">word search</text>
+  <path class="go" d="M292 200H152M158 195L152 200L158 205"/>
+  <text class="note halo" x="221.0" y="191" text-anchor="middle">matching jobs</text>
+  <path class="go" d="M150 240H402M396 235L402 240L396 245"/>
+  <text class="note halo" x="277.0" y="231" text-anchor="middle">query text, only when needed</text>
+  <path class="go" d="M404 280H152M158 275L152 280L158 285"/>
+  <text class="note halo" x="277.0" y="271" text-anchor="middle">query vector</text>
+  <path class="go" d="M150 320H290M284 315L290 320L284 325"/>
+  <text class="note halo" x="221.0" y="311" text-anchor="middle">word + vector</text>
+  <path class="go" d="M292 360H152M158 355L152 360L158 365"/>
+  <text class="note halo" x="221.0" y="351" text-anchor="middle">ranked jobs</text>
+  <path class="go" d="M150 400H33M39 395L33 400L39 405"/>
+  <text class="note halo" x="90.5" y="391" text-anchor="middle">job cards</text>
+  <text class="lane halo" x="0" y="476">A job is edited</text>
+  <path class="own" d="M292 506H316V526H294M300 521L294 526L300 531"/>
+  <text class="note halo" x="324" y="514">a trigger marks</text>
+  <text class="note halo" x="324" y="531">it as changed</text>
+  <path class="own" d="M150 572H290M284 567L290 572L284 577"/>
+  <text class="note halo" x="221.0" y="563" text-anchor="middle">claim up to 4</text>
+  <path class="own" d="M292 612H152M158 607L152 612L158 617"/>
+  <text class="note halo" x="221.0" y="603" text-anchor="middle">changed text</text>
+  <path class="own" d="M150 652H402M396 647L402 652L396 657"/>
+  <text class="note halo" x="277.0" y="643" text-anchor="middle">text, in chunks</text>
+  <path class="own" d="M404 692H152M158 687L152 692L158 697"/>
+  <text class="note halo" x="277.0" y="683" text-anchor="middle">vectors</text>
+  <path class="own" d="M150 752H290M284 747L290 752L284 757"/>
+  <text class="note halo" x="221.0" y="726" text-anchor="middle">save, if the text</text>
+  <text class="note halo" x="221.0" y="743" text-anchor="middle">hasn’t changed</text>
+</svg>

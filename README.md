@@ -213,6 +213,24 @@ ssh localhost -p 2222
 - `web/src/lib/figures.js` holds a small simulation for each project, such as first fit against best fit for Lattora. They illustrate the idea; their numbers are made up.
 - Both stop when off screen and hold still when the visitor asks for reduced motion.
 
+### Writing a blog post
+
+Add `web/blog/posts/my-post.md` and push. It becomes `puneetchandna.com/blogs/my-post`, with its own share picture and a place in the list, the RSS feed and the sitemap.
+
+```markdown
+---
+title: What it is about
+description: One or two sentences for the list, search results and link previews.
+date: 2026-09-15
+figure: cutoff
+draft: true
+---
+```
+
+- `draft: true` shows the post in `npm run dev` only. The file itself is still public on GitHub once pushed.
+- `figure` is optional: a playable figure from `web/src/lib/postFigures.js`, used in the list and the share picture. Place it in the text with `{{figure cutoff | A caption}}`.
+- Code blocks, tables and footnotes (`[^1]`) work as usual. An SVG next to the post, `![What it shows](drawing.svg "A caption")`, is drawn in the site's colors.
+
 
 ---
 

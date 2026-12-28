@@ -65,8 +65,8 @@ test('keyboard focus is visible and reduced motion is respected', async () => {
 
   assert.match(styles, /:focus-visible \{ outline: 2px solid/)
   assert.match(styles, /prefers-reduced-motion: reduce/)
-  for (const file of ['Figure', 'GlyphPortrait']) {
-    assert.match(await readSource(`src/components/ui/${file}.jsx`), /prefers-reduced-motion: reduce/)
+  for (const file of ['src/lib/mountFigure.js', 'src/components/ui/GlyphPortrait.jsx']) {
+    assert.match(await readSource(file), /prefers-reduced-motion: reduce/)
   }
 })
 

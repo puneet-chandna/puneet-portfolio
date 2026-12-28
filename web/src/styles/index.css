@@ -88,7 +88,7 @@ input, textarea, button { font: inherit; color: inherit; }
 .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); }
 .topbar-row { display: flex; align-items: center; justify-content: space-between; height: var(--bar); }
 .identity { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 500; }
-.identity a { padding-block: 10px; }
+.identity a { padding-block: 10px; white-space: nowrap; }
 .avatar { width: 44px; height: 44px; margin-left: -4px; padding: 4px; background: none; border: 0; cursor: pointer; }
 .avatar img { display: block; border-radius: 50%; background: var(--line); }
 .nav-links { display: flex; gap: 28px; }
@@ -216,7 +216,7 @@ h1 {
 
 /* Narrow desktop: a split window, a tablet, or a browser zoomed to 125%. Same layout, less space between things. */
 @media (max-width: 959px) {
-  .nav-links { gap: 18px; font-size: 0.9375rem; }
+  .nav-links { gap: clamp(11px, 2.4vw - 6px, 17px); font-size: 0.9375rem; }
   .hero-grid { gap: 24px; }
   .hero-controls { width: 200px; }
   .actions { gap: 8px; }

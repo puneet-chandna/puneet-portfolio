@@ -1,0 +1,33 @@
+<svg viewBox="0 0 440 474" role="img" aria-label="{{alt}}">
+  <path class="go" d="M40 16V458"/>
+  <path class="go" d="M40 290C40 312 14 304 14 328V374C14 398 40 390 40 412"/>
+  <text class="note" transform="translate(6 351.0) rotate(-90)" text-anchor="middle">yes</text>
+  <circle class="node" cx="40" cy="16" r="5"/>
+  <text x="62" y="21">The query or a filter changes</text>
+  <path class="own" d="M40 26C40 44 46 48 62 48"/>
+  <circle class="stop" cx="67" cy="48" r="4"/>
+  <text class="note" x="82" y="53">Nothing typed: <tspan class="res">browse the open jobs</tspan></text>
+  <circle class="node" cx="40" cy="92" r="5"/>
+  <text x="62" y="97">150 ms without another change</text>
+  <path class="own" d="M40 102C40 120 46 124 62 124"/>
+  <circle class="stop" cx="67" cy="124" r="4"/>
+  <text class="note" x="82" y="129"><tspan class="res">Show a quick word-match preview</tspan></text>
+  <circle class="node" cx="40" cy="168" r="5"/>
+  <text x="62" y="173">500 ms without another change</text>
+  <circle class="node" cx="40" cy="214" r="5"/>
+  <text x="62" y="219">The server searches by words</text>
+  <path class="own" d="M40 224C40 242 46 246 62 246"/>
+  <circle class="stop" cx="67" cy="246" r="4"/>
+  <text class="note" x="82" y="251">Clear match: <tspan class="res">keep these results</tspan></text>
+  <circle class="node" cx="40" cy="290" r="5"/>
+  <text x="62" y="295">Does this query already have a vector?</text>
+  <circle class="node" cx="40" cy="336" r="5"/>
+  <text x="62" y="341">Ask OpenAI for one</text>
+  <path class="own" d="M40 346C40 364 46 368 62 368"/>
+  <circle class="stop" cx="67" cy="368" r="4"/>
+  <text class="note" x="82" y="373">Fails or too slow: <tspan class="res">keep these results, and say so</tspan></text>
+  <circle class="node" cx="40" cy="412" r="5"/>
+  <text x="62" y="417">Search by words and meaning together</text>
+  <circle class="node" cx="40" cy="458" r="5"/>
+  <text x="62" y="463">Show them, if the query is still the same</text>
+</svg>
