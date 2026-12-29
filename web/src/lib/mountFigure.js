@@ -18,7 +18,8 @@ export function mountFigure(canvas, create, { at, rows: fixedRows } = {}) {
     if (!width) return
     const cols = Math.max(38, Math.min(78, Math.floor(width / 8.6)))
     const w = width / cols
-    if (fixedRows) canvas.style.height = `${Math.round(fixedRows * w * 1.9)}px`
+    const wanted = typeof fixedRows === 'function' ? fixedRows(cols) : fixedRows
+    if (wanted) canvas.style.height = `${Math.round(wanted * w * 1.9)}px`
     const height = canvas.clientHeight
     if (!height) return
     const ratio = Math.min(window.devicePixelRatio || 1, 2)
@@ -26,7 +27,7 @@ export function mountFigure(canvas, create, { at, rows: fixedRows } = {}) {
     canvas.height = Math.round(height * ratio)
     pen.font = FONT
     const fontSize = (w / pen.measureText('0').width) * 100
-    const rows = fixedRows ?? Math.floor(height / (w * 1.9))
+    const rows = wanted ?? Math.floor(height / (w * 1.9))
     cell = { w, h: height / rows }
     size = { width, height, ratio, fontSize }
     draw = create(cols, rows)
@@ -38,10 +39,12 @@ export function mountFigure(canvas, create, { at, rows: fixedRows } = {}) {
     pen.clearRect(0, 0, size.width, size.height)
     pen.font = FONT.replace('100px', `${size.fontSize}px`)
     pen.textBaseline = 'middle'
-    for (const [x, y, char, level] of toGrid(draw, at ? at() : still.matches ? STILL : time)) {
+    for (const [x, y, char, level, strength] of toGrid(draw, at ? at() : still.matches ? STILL : time)) {
       pen.fillStyle = colors[level]
+      pen.globalAlpha = strength
       pen.fillText(char, x * cell.w, (y + 0.5) * cell.h)
     }
+    pen.globalAlpha = 1
   }
   const tick = now => {
     if (now - last >= FRAME) {
@@ -76,11 +79,11 @@ export function mountFigure(canvas, create, { at, rows: fixedRows } = {}) {
   }
 }
 
-// Later text replaces what is under it, as it would in a terminal.
+// Later text replaces what is under it, as it would in a terminal. strength fades it, from 1 to 0.
 export function toGrid(draw, time) {
   const grid = new Map()
-  draw((x, y, text, level) => {
-    for (let i = 0; i < text.length; i++) grid.set(`${x + i},${y}`, [x + i, y, text[i], level])
+  draw((x, y, text, level, strength = 1) => {
+    for (let i = 0; i < text.length; i++) grid.set(`${x + i},${y}`, [x + i, y, text[i], level, strength])
   }, time)
   return [...grid.values()].filter(([, , char]) => char !== ' ')
 }

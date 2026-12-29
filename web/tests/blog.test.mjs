@@ -58,13 +58,15 @@ test('playable figures stay inside their grid and describe every value', () => {
   assert.ok(playable.length)
   for (const [name, figure] of playable) {
     for (const cols of [38, 40, 56, 78]) {
-      const draw = figure.create(cols, figure.rows)
-      const values = Array.from({ length: 60 }, (_, i) => figure.min + (i / 59) * (figure.max - figure.min))
+      const rows = typeof figure.rows === 'function' ? figure.rows(cols) : figure.rows
+      const draw = figure.create(cols, rows)
+      assert.ok([figure.play.from, figure.play.to].every(end => end >= figure.min && end <= figure.max) && figure.play.seconds > 0, `${name} needs both ends of its slider to play`)
+      const values = Array.from({ length: 400 }, (_, i) => figure.min + (i / 399) * (figure.max - figure.min))
       for (const value of [...values, ...values.map((_, i) => figure.demo(i * 0.7))]) {
         assert.ok(value >= figure.min && value <= figure.max, `${name} plays outside its range`)
-        draw((x, y, text, level) => {
-          assert.ok(Number.isInteger(x) && Number.isInteger(y) && level >= 0 && level <= 3)
-          assert.ok(x >= 0 && x + text.length <= cols && y >= 0 && y < figure.rows, `${name} drew "${text}" at ${x},${y} on ${cols} columns`)
+        draw((x, y, text, level, strength = 1) => {
+          assert.ok([0, 1, 2, 3].includes(level) && strength >= 0 && strength <= 1.0001, `${name} drew "${text}" with level ${level} and strength ${strength}`)
+          assert.ok(x >= 0 && x + text.length <= cols && y >= 0 && y <= rows - 1, `${name} drew "${text}" at ${x},${y} on ${cols} columns`)
         }, value)
         assert.doesNotMatch(figure.describe(value), /NaN|undefined/)
       }
@@ -72,9 +74,20 @@ test('playable figures stay inside their grid and describe every value', () => {
   }
 })
 
+test('a related search finds jobs, and an unrelated one finds none', () => {
+  assert.ok(figures.counts.related >= 8)
+  assert.equal(figures.counts.unrelated, 0)
+})
+
 test('lowering the cut-off finds every wanted job, and brings extra ones', () => {
   assert.deepEqual(figures.countJobs(0.45), { wanted: 8, found: 5, extra: 0 })
   assert.deepEqual(figures.countJobs(0.27), { wanted: 8, found: 8, extra: 5 })
+})
+
+test('jobs near the top of both lists beat jobs in only one', () => {
+  assert.deepEqual(figures.fused.map(job => [job.title, job.score.toFixed(4)]), [
+    ['Java Developer', '0.0325'], ['Backend Engineer', '0.0323'], ['Java Architect', '0.0313'], ['Java Trainer', '0.0161'], ['Kotlin Engineer', '0.0159'],
+  ])
 })
 
 test('the theme follows the system unless the reader picks the other one', async () => {

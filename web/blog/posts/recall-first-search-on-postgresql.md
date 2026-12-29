@@ -120,7 +120,11 @@ score(job) = 1 / (60 + lexical_rank)
 
 A missing channel contributes zero. Typo recovery feeds the lexical channel rather than casting another independent vote. Strong phrase matches in title/primary-skill text receive priority, and posting date breaks ties rather than allowing a newer weak match to outrank a stronger one merely through freshness.
 
+{{figure fusion | Made-up lists for the search “java backend developer”. The Java Architect is fourth in both lists and still beats the Java Trainer, who is second in only one.}}
+
 RRF avoids trying to compare a full-text rank directly with a cosine similarity. It does not determine whether either candidate list deserves to exist. The nearest vector to an unrelated query is still the nearest vector.
+
+{{figure space | Made-up jobs on a map of meaning. The real map has 1,536 dimensions, and this one has three.}}
 
 We therefore apply a similarity threshold before fusion and preserve a reviewed set of explicit technical-token constraints on semantic candidates. Those safeguards improve control; they do not establish universal relevance.
 
@@ -181,6 +185,8 @@ This design does not make novel semantic queries free. In the evaluation workloa
 Progressive results also introduced races. An old preview could arrive after settled results, or after the user had moved to page two. Aborting a fetch was insufficient as a correctness mechanism.
 
 The UI associates responses with the current query/filter revision and paging state, rejecting obsolete successes and errors. Existing cards and keyboard focus remain while richer retrieval runs.
+
+{{figure late | One search on a slow connection, with made-up timings. The quick preview is asked first and arrives last.}}
 
 Provider failure is an explicit `lexical_fallback` mode. Database failure is a service error, not an empty result. Those distinctions are visible to the UI because they describe different things the user can reasonably do next.
 

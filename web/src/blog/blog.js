@@ -40,6 +40,60 @@ window.addEventListener('scroll', () => {
   lastY = y
 }, { passive: true })
 
+// Moves a figure's slider from one end to the other. It starts once the figure is in view, and stops for good when the reader takes the slider.
+function autoplay(figure, canvas, input, output, update) {
+  const { from, to, seconds } = figure.play
+  const button = canvas.parentElement.querySelector('button')
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let timer, last, value = from
+  const show = text => { button.textContent = text }
+  const pause = () => {
+    cancelAnimationFrame(timer)
+    timer = undefined
+    output.removeAttribute('aria-live')
+    show(value === to ? 'Play again' : 'Play')
+  }
+  const step = now => {
+    if (now - last >= 30) {
+      value += (to - from) * Math.min((now - last) / 1000, 0.1) / seconds
+      last = now
+      if (to > from ? value >= to : value <= to) value = to
+      input.value = value
+      update()
+      if (value === to) return pause()
+    }
+    timer = requestAnimationFrame(step)
+  }
+  const play = () => {
+    if (value === to) value = from
+    output.setAttribute('aria-live', 'off') // a screen reader would read every frame
+    show('Pause')
+    last = performance.now()
+    timer = requestAnimationFrame(step)
+  }
+  const view = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    view.disconnect()
+    if (!still.matches) play()
+  }, { threshold: 0.6 })
+  button.addEventListener('click', () => {
+    view.disconnect()
+    if (timer) pause()
+    else play()
+  })
+  input.addEventListener('input', () => {
+    view.disconnect()
+    value = Number(input.value)
+    pause()
+  })
+  button.hidden = false
+  if (!still.matches) { // wait at the start, so nothing jumps back when it begins
+    input.value = from
+    update()
+  }
+  view.observe(canvas)
+}
+
 // Figures: a slider drives them inside a post, and they play by themselves on the list.
 for (const canvas of document.querySelectorAll('[data-figure]')) {
   const figure = figures[canvas.dataset.figure]
@@ -59,6 +113,7 @@ for (const canvas of document.querySelectorAll('[data-figure]')) {
   }
   input.addEventListener('input', update)
   update() // the browser may bring back an older slider position
+  autoplay(figure, canvas, input, output, update)
 }
 
 // Copy buttons

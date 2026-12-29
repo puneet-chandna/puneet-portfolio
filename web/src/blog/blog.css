@@ -123,7 +123,11 @@ html { scroll-padding-top: 88px; scroll-behavior: auto; }
 
 .play { display: grid; }
 .play canvas { display: block; width: 100%; margin-bottom: 24px; }
+.play-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
 .play label { color: var(--ink); font-size: 1.0625rem; }
+.play button { min-width: 6.5em; min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--faint); border-radius: 4px; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+.play button:hover { border-color: var(--ink); }
+.play button[hidden] { display: none; }
 .play input { width: 100%; height: 44px; margin: 0; background: none; accent-color: var(--accent); cursor: pointer; appearance: none; }
 .play input::-webkit-slider-runnable-track { height: 2px; background: var(--faint); }
 .play input::-moz-range-track { height: 2px; background: var(--faint); }
@@ -165,6 +169,7 @@ html { scroll-padding-top: 88px; scroll-behavior: auto; }
   .post-head .lead { font-size: 1.1875rem; }
   .entry { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .prose h2 { font-size: 1.4375rem; }
+  .play output { min-height: 5em; }
   .prose figcaption, .byline { font-size: 0.9375rem; }
   /* Code reaches both edges of the screen. */
   .code { margin-inline: calc(-1 * clamp(20px, 4vw, 56px)); border-radius: 0; }
@@ -181,5 +186,5 @@ html { scroll-padding-top: 88px; scroll-behavior: auto; }
   .blog .identity { gap: 0; font-size: 0; }
 }
 @media print {
-  .topbar, .contents, .code-bar button, .play input, .play .ends, .footer { display: none; }
+  .topbar, .contents, .code-bar button, .play :is(input, button, .ends), .footer { display: none; }
 }

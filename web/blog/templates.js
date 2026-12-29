@@ -73,7 +73,7 @@ export function figureBlock(name, figure, caption) {
   const id = `figure-${name}`
   return `<figure class="play">
 <canvas data-figure="${name}" role="img" aria-label="${escape(figure.alt)}"></canvas>
-<label for="${id}">${escape(figure.label)}</label>
+<div class="play-head"><label for="${id}">${escape(figure.label)}</label><button type="button" hidden>Play</button></div>
 <input id="${id}" type="range" min="${figure.min}" max="${figure.max}" step="${figure.step}" value="${figure.value}" />
 <p class="ends" aria-hidden="true"><span>${escape(figure.ends[0])}</span><span>${escape(figure.ends[1])}</span></p>
 <output for="${id}">${escape(figure.describe(figure.value))}</output>

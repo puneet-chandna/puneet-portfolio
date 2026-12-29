@@ -228,7 +228,7 @@ draft: true
 ```
 
 - `draft: true` shows the post in `npm run dev` only. The file itself is still public on GitHub once pushed.
-- `figure` is optional: a playable figure from `web/src/lib/postFigures.js`, used in the list and the share picture. Place it in the text with `{{figure cutoff | A caption}}`.
+- `figure` is optional: a playable figure from `web/src/lib/postFigures.js`, used in the list and the share picture. Place it in the text with `{{figure cutoff | A caption}}`. It plays once when the reader reaches it, and they can pause it or drag the slider.
 - Code blocks, tables and footnotes (`[^1]`) work as usual. An SVG next to the post, `![What it shows](drawing.svg "A caption")`, is drawn in the site's colors.
 
 
